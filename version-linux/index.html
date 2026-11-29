@@ -11,6 +11,10 @@
   .fila { display:flex; align-items:center; gap:8px; margin:7px 0; }
   .fila span.etq { width:104px; font-size:12px; letter-spacing:.06em; color:#aeb6c2; }
   .fila b { flex:1; text-align:center; font-weight:600; font-size:14px; }
+  .candado { background:transparent; padding:7px 8px; font-size:13px; line-height:1; }
+  .candado:hover { background:#475061; }
+  .candado.fijo { background:#8a6d2f; }
+  .fila.fijo b { color:#ffd65a; }
   button { background:#39404d; color:#fff; border:0; border-radius:4px; padding:7px 12px; cursor:pointer; font-size:14px; }
   button:hover { background:#475061; }
   button.ancho { width:100%; margin:5px 0; padding:10px; }
@@ -26,10 +30,14 @@
 <div id="panel">
   <h1>PORTRAIT CREATOR</h1>
   <div class="sexo">
+    <button id="btnPerfil">PROFILE</button><button id="btnFrontal">FRONTAL</button>
+  </div>
+  <div class="sexo">
     <button id="btnF">Female</button><button id="btnM">Male</button>
   </div>
   <div id="filas"></div>
   <button class="ancho" id="btnAzar">Randomize</button>
+  <button class="ancho" id="btnReset">Reset to Default</button>
   <button class="ancho" id="btnExportar">Export PNG</button>
   <button class="ancho" id="btnCara">Export Face PNG</button>
   <button class="ancho" id="btnGuardar">Save Recipe</button>
@@ -52,7 +60,13 @@ const PIEL = [["Light",[1,1,1]],["Warm",[.96,.85,.74]],["Tan",[.85,.66,.50]],["D
 const COL_ROPA = [["White",[1,1,1]],["Sand",[.92,.84,.70]],["Olive",[.62,.66,.48]],["Sky",[.62,.76,.92]],["Rose",[.94,.70,.72]],["Charcoal",[.35,.35,.38]],["Black",[.15,.15,.16]],["Gray",[.60,.60,.62]],["Navy",[.20,.28,.52]],["Royal Blue",[.30,.42,.85]],["Denim",[.42,.55,.72]],["Mint",[.62,.85,.70]],["Forest",[.30,.48,.32]],["Lime",[.72,.85,.45]],["Yellow",[.95,.85,.40]],["Orange",[.92,.58,.30]],["Coral",[.92,.55,.48]],["Red",[.78,.25,.25]],["Burgundy",[.50,.20,.26]],["Pink",[.95,.65,.78]],["Lavender",[.72,.65,.88]],["Purple",[.52,.38,.72]],["Brown",[.48,.36,.26]],["Camel",[.78,.62,.42]]];
 const COL_OJOS = [["Original Green",null],["Brown",[110,68,40]],["Blue",[58,105,185]],["Amber",[185,128,48]],["Violet",[128,92,185]],["Gray",[128,132,138]],["Red",[175,42,38]]];
 
-let R = { sexo:"Female", pelo:0, ropa:0, ojos:0, nariz:0, boca:0, color_pelo:0, piel:0, color_ropa:0, color_ojos:0, vello:0 };
+let R = { sexo:"Female", pelo:0, ropa:0, ojos:0, nariz:0, boca:0, color_pelo:0, piel:0, color_ropa:0, color_ojos:0, vello:0, combo:0, cabeza:0, torso_fs:0, edad_frontal:0 };
+const EDADES_FRONTAL = ["YOUNG"];
+let MODO = "perfil";
+// Rasgos fijados: clave -> true. Un rasgo fijado NO cambia con Randomize
+// (se cambia solo a mano, con < > o con los cuadritos de color). No forma
+// parte de la receta (no se guarda en el JSON), es solo estado del panel.
+let FIJOS = {};
 let contador = 0, imgs = {};
 
 function cargar(nombre){ return new Promise(res=>{ const i=new Image(); i.onload=()=>res(i); i.src=nombre; }); }
@@ -66,6 +80,12 @@ async function precargar(){
     if (sexo==="Female") lista.push("Mouth_Sad","Mouth_Angry");
     for (const n of lista) imgs[sexo+"/"+n] = await cargar(`assets/${sexo}/${n}.png`);
   }
+  for (const sexo of ["Female","Male"]) for (let n=1;n<=4;n++) for (const capa of ["Torso","CabezaPeloCuello"])
+    imgs[`FS/${sexo}/${n}/${capa}`] = await cargar(`assets/FrontalSimple/${sexo}/combo${n}/${capa}.png`);
+  for (let n=5;n<=8;n++)
+    imgs[`FS/Male/${n}/Torso`] = await cargar(`assets/FrontalSimple/Male/combo${n}/Torso.png`);
+  for (let n=5;n<=7;n++)
+    imgs[`FS/Female/${n}/Torso`] = await cargar(`assets/FrontalSimple/Female/combo${n}/Torso.png`);
   document.getElementById("estado").textContent = "";
   dibujar();
 }
@@ -162,6 +182,11 @@ function dilatar(mask, W, H, x0, y0, x1, y1, it){
 }
 function componer(dest){
   const x = dest.getContext("2d"); x.clearRect(0,0,1200,1600);
+  if (MODO==="frontal"){
+    x.drawImage(imgs[`FS/${R.sexo}/${R.torso_fs+1}/Torso`],0,0);
+    x.drawImage(imgs[`FS/${R.sexo}/${R.cabeza+1}/CabezaPeloCuello`],0,0);
+    return;
+  }
   const S = R.sexo, piel = PIEL[R.piel][1], cp = COL_PELO[R.color_pelo][1], cr = COL_ROPA[R.color_ropa][1];
   const pelo = ARCH.pelo(R.pelo);
   x.drawImage(teñida(imgs[S+"/"+pelo+"_Back"], cp),0,0);
@@ -185,9 +210,23 @@ const FILAS = [
 const COLOR_FILAS = { color_pelo: COL_PELO, piel: PIEL, color_ropa: COL_ROPA, color_ojos: COL_OJOS };
 function construirFilas(){
   const cont = document.getElementById("filas"); cont.innerHTML="";
+  document.getElementById("btnPerfil").className = MODO==="perfil"?"activo":"";
+  document.getElementById("btnFrontal").className = MODO==="frontal"?"activo":"";
+  if (MODO==="frontal"){
+    for (const [etq,clave,vid] of [["AGE","edad_frontal","v_edad_frontal"],["HEAD","cabeza","v_cabeza"],["OUTFIT","torso_fs","v_torso_fs"]]){
+      const d = document.createElement("div"); d.className="fila";
+      d.innerHTML = `<span class="etq">${etq}</span><button data-fs="${clave}" data-d="-1">&lt;</button><b id="${vid}"></b><button data-fs="${clave}" data-d="1">&gt;</button>`;
+      cont.appendChild(d);
+    }
+    cont.querySelectorAll("button[data-fs]").forEach(b=>b.onclick=()=>{ const k=b.dataset.fs; const tot = k==="torso_fs" ? (R.sexo==="Male"?8:4) : k==="edad_frontal" ? EDADES_FRONTAL.length : 4; R[k]=(R[k]+parseInt(b.dataset.d)+tot)%tot; dibujar(); });
+    document.getElementById("btnF").className = R.sexo==="Female"?"activo":"";
+    document.getElementById("btnM").className = R.sexo==="Male"?"activo":"";
+    return;
+  }
   for (const [etq, clave, lista] of FILAS){
-    const d = document.createElement("div"); d.className="fila";
-    d.innerHTML = `<span class="etq">${etq}</span><button data-k="${clave}" data-d="-1">&lt;</button><b id="v_${clave}"></b><button data-k="${clave}" data-d="1">&gt;</button>`;
+    const d = document.createElement("div"); d.className="fila"+(FIJOS[clave]?" fijo":"");
+    const fijo = FIJOS[clave];
+    d.innerHTML = `<span class="etq">${etq}</span><button data-k="${clave}" data-d="-1">&lt;</button><b id="v_${clave}"></b><button data-k="${clave}" data-d="1">&gt;</button><button class="candado${fijo?" fijo":""}" data-candado="${clave}" title="${fijo?"Locked — Randomize will skip this trait. Click to unlock.":"Lock this trait — Randomize will skip it."}">${fijo?"🔒":"🔓"}</button>`;
     cont.appendChild(d);
     if (COLOR_FILAS[clave]){
       const m = document.createElement("div");
@@ -203,8 +242,14 @@ function construirFilas(){
       cont.appendChild(m);
     }
   }
-  cont.querySelectorAll("button").forEach(b=>b.onclick=()=>{ const k=b.dataset.k, n=FILAS.find(f=>f[1]===k)[2]().length;
+  // Solo los botones < > llevan el handler de ciclo: los cuadritos de
+  // color y los candados tienen su propio onclick y no tienen data-k.
+  // (Antes se reasignaba el onclick a TODOS los botones y al hacer clic
+  // en un cuadrito de color se rompía: FILAS.find(...) daba undefined.)
+  cont.querySelectorAll("button[data-k]").forEach(b=>b.onclick=()=>{ const k=b.dataset.k, n=FILAS.find(f=>f[1]===k)[2]().length;
     R[k]=(R[k]+parseInt(b.dataset.d)+n)%n; dibujar(); });
+  cont.querySelectorAll("button[data-candado]").forEach(b=>b.onclick=()=>{ const k=b.dataset.candado;
+    FIJOS[k]=!FIJOS[k]; dibujar(); });
   document.getElementById("btnF").className = R.sexo==="Female"?"activo":"";
   document.getElementById("btnM").className = R.sexo==="Male"?"activo":"";
 }
@@ -215,6 +260,9 @@ function limitar(){
   // Female H12 a Male dejaba R.pelo=11 y el código mostraba "H12" mientras
   // el pelo desaparecía (no existe Hair12 en Male). Igual que el fix de
   // ClampRecipeToData en Unity (PortraitCreator.cs, stage20).
+  R.cabeza=Math.min(Math.max(R.cabeza|0,0), 3);
+  R.edad_frontal=Math.min(Math.max(R.edad_frontal|0,0), EDADES_FRONTAL.length-1);
+  R.torso_fs=Math.min(Math.max(R.torso_fs|0,0), R.sexo==="Male"?7:3);
   R.pelo=Math.min(Math.max(R.pelo|0,0), PELOS[R.sexo].length-1);
   R.boca=Math.min(Math.max(R.boca|0,0), BOCAS[R.sexo].length-1);
   R.ropa=Math.min(Math.max(R.ropa|0,0), 2);
@@ -225,6 +273,14 @@ function limitar(){
 function dibujar(){
   limitar();
   construirFilas();
+  if (MODO==="frontal"){
+    document.getElementById("v_edad_frontal").textContent = EDADES_FRONTAL[R.edad_frontal];
+    document.getElementById("v_cabeza").textContent = "Head " + (R.cabeza+1);
+    document.getElementById("v_torso_fs").textContent = "Outfit " + (R.torso_fs+1);
+    componer(document.getElementById("lienzo"));
+    document.getElementById("codigo").textContent = `FRONTAL ${R.sexo==="Female"?"F":"M"} ${EDADES_FRONTAL[R.edad_frontal]} H${R.cabeza+1} O${R.torso_fs+1}`;
+    return;
+  }
   for (const [,clave,lista] of FILAS) document.getElementById("v_"+clave).textContent = lista()[R[clave]];
   componer(document.getElementById("lienzo"));
   document.getElementById("codigo").textContent = (contador?`#${contador}  `:"") + codigo();
@@ -240,11 +296,32 @@ function exportar(cara){
   a.href = c.toDataURL("image/png"); a.click();
   document.getElementById("estado").textContent = "Exportado: " + a.download;
 }
+document.getElementById("btnPerfil").onclick = ()=>{ MODO="perfil"; dibujar(); };
+document.getElementById("btnFrontal").onclick = ()=>{ MODO="frontal"; dibujar(); };
 document.getElementById("btnF").onclick = ()=>{ R.sexo="Female"; R.boca=Math.min(R.boca,4); dibujar(); };
 document.getElementById("btnM").onclick = ()=>{ R.sexo="Male"; R.boca=Math.min(R.boca,2); dibujar(); };
 document.getElementById("btnAzar").onclick = ()=>{ const r=(n)=>Math.floor(Math.random()*n);
-  R.pelo=r(PELOS[R.sexo].length); R.ropa=r(3); R.ojos=r(5); R.nariz=r(3); R.boca=r(BOCAS[R.sexo].length);
-  R.color_pelo=r(COL_PELO.length); R.piel=r(4); R.color_ropa=r(COL_ROPA.length); R.color_ojos=r(COL_OJOS.length); if(R.sexo==="Male") R.vello=r(4); contador++; dibujar(); };
+  // Los rasgos fijados (candado) NO se tocan: solo se aleatorizan los demás.
+  if(!FIJOS.pelo) R.pelo=r(PELOS[R.sexo].length);
+  if(!FIJOS.ropa) R.ropa=r(3);
+  if(!FIJOS.ojos) R.ojos=r(5);
+  if(!FIJOS.nariz) R.nariz=r(3);
+  if(!FIJOS.boca) R.boca=r(BOCAS[R.sexo].length);
+  if(!FIJOS.color_pelo) R.color_pelo=r(COL_PELO.length);
+  if(!FIJOS.piel) R.piel=r(4);
+  if(!FIJOS.color_ropa) R.color_ropa=r(COL_ROPA.length);
+  if(!FIJOS.color_ojos) R.color_ojos=r(COL_OJOS.length);
+  if(R.sexo==="Male" && !FIJOS.vello) R.vello=r(4);
+  contador++; dibujar(); };
+document.getElementById("btnReset").onclick = ()=>{
+  // Vuelve al personaje por defecto (mujer, todo en 1) y quita TODOS los
+  // candados, como al abrir el programa por primera vez.
+  R = { sexo:"Female", pelo:0, ropa:0, ojos:0, nariz:0, boca:0, color_pelo:0, piel:0, color_ropa:0, color_ojos:0, vello:0, combo:0, cabeza:0, torso_fs:0, edad_frontal:0 };
+  FIJOS = {};
+  contador = 0;
+  dibujar();
+  document.getElementById("estado").textContent = "Restored to default.";
+};
 document.getElementById("btnExportar").onclick = ()=>exportar(false);
 document.getElementById("btnCara").onclick = ()=>exportar(true);
 document.getElementById("btnGuardar").onclick = ()=>{
