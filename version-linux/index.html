@@ -81,7 +81,7 @@ async function precargar(){
     for (const n of lista) imgs[sexo+"/"+n] = await cargar(`assets/${sexo}/${n}.png`);
   }
   for (const sexo of ["Female","Male"]){
-    const cabezas = sexo==="Male"?15:14, torsos = sexo==="Male"?5:4;
+    const cabezas = sexo==="Male"?15:14, torsos = sexo==="Male"?15:9;
     for (let n=1;n<=cabezas;n++) imgs[`FS/${sexo}/${n}/CabezaPeloCuello`] = await cargar(`assets/FrontalSimple/${sexo}/combo${n}/CabezaPeloCuello.png`);
     for (let n=1;n<=torsos;n++) imgs[`FS/${sexo}/${n}/Torso`] = await cargar(`assets/FrontalSimple/${sexo}/combo${n}/Torso.png`);
   }
@@ -217,7 +217,7 @@ function construirFilas(){
       d.innerHTML = `<span class="etq">${etq}</span><button data-fs="${clave}" data-d="-1">&lt;</button><b id="${vid}"></b><button data-fs="${clave}" data-d="1">&gt;</button>`;
       cont.appendChild(d);
     }
-    cont.querySelectorAll("button[data-fs]").forEach(b=>b.onclick=()=>{ const k=b.dataset.fs; const tot = k==="torso_fs" ? (R.sexo==="Male"?5:4) : k==="edad_frontal" ? EDADES_FRONTAL.length : (R.sexo==="Male"?15:14); R[k]=(R[k]+parseInt(b.dataset.d)+tot)%tot; dibujar(); });
+    cont.querySelectorAll("button[data-fs]").forEach(b=>b.onclick=()=>{ const k=b.dataset.fs; const tot = k==="torso_fs" ? (R.sexo==="Male"?15:9) : k==="edad_frontal" ? EDADES_FRONTAL.length : (R.sexo==="Male"?15:14); R[k]=(R[k]+parseInt(b.dataset.d)+tot)%tot; dibujar(); });
     document.getElementById("btnF").className = R.sexo==="Female"?"activo":"";
     document.getElementById("btnM").className = R.sexo==="Male"?"activo":"";
     return;
@@ -261,7 +261,7 @@ function limitar(){
   // ClampRecipeToData en Unity (PortraitCreator.cs, stage20).
   R.cabeza=Math.min(Math.max(R.cabeza|0,0), R.sexo==="Male"?14:13);
   R.edad_frontal=Math.min(Math.max(R.edad_frontal|0,0), EDADES_FRONTAL.length-1);
-  R.torso_fs=Math.min(Math.max(R.torso_fs|0,0), R.sexo==="Male"?4:3);
+  R.torso_fs=Math.min(Math.max(R.torso_fs|0,0), R.sexo==="Male"?14:8);
   R.pelo=Math.min(Math.max(R.pelo|0,0), PELOS[R.sexo].length-1);
   R.boca=Math.min(Math.max(R.boca|0,0), BOCAS[R.sexo].length-1);
   R.ropa=Math.min(Math.max(R.ropa|0,0), 2);
