@@ -18,6 +18,10 @@
   a Unity/Drive por md5. El primer intento no lo quitó (el trocito
   estaba en la capa trasera); se corrigió el calco de
   Hair3_Back_Elderly y se verificó en zoom antes de resubir.
+- Segundo ajuste (2026-12-02): el pedazo bajo la barbilla seguía en
+  la capa trasera; se recortó el borde inferior del calco de
+  Hair3_Back_Elderly y se verificó en la capa sola y en el compuesto
+  antes de resubir a Unity/Drive por md5.
 
 ## 2026-12-02 — Rama perfil-correcciones: borde blanco del pelo y pedacitos sobrantes
 - Rama nueva `perfil-correcciones` desde main para las correcciones de perfil.
