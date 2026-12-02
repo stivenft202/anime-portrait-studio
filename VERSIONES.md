@@ -30,6 +30,10 @@
   Hair7_Front_Elderly; recalco con Inkscape conservando la trenza
   completa, verificado en compuesto y zoom, resubido a Unity/Drive
   por md5.
+- H2 anciana + O3 (2026-12-02): bordes grises del hombro en
+  Hair2_Front_Elderly y fragmento suelto de capucha en Outfit3;
+  recalcos con Inkscape verificados en compuesto y zoom, resubidos
+  a Unity/Drive por md5.
 
 ## 2026-12-02 — Rama perfil-correcciones: borde blanco del pelo y pedacitos sobrantes
 - Rama nueva `perfil-correcciones` desde main para las correcciones de perfil.
