@@ -1335,3 +1335,9 @@
 - Nuevo módulo frontal como biblioteca de retratos listos (sin selectores de capas): galería 4x4 con desplazamiento vertical, filtros por género, tono de piel, ropa (Casual/Winter/Summer/Formal/Pajama) y color de cabello por tono más cercano; sección Favorite Characters; al tocar un retrato: Export PNG con elección de carpeta y marcar/desmarcar favorito. Todo en inglés.
 - 24 retratos adultos clasificados (12 mujeres, 12 hombres) en assets/Library (P01-P24).
 - Unity: PortraitLibraryData.cs y PortraitLibraryGallery.cs nuevos; PortraitSetupAssistant genera el asset de la biblioteca y añade la galería a la escena del creador. Texturas en Textures/Library.
+
+## 2026-12-02 — Portraits Library: transparencia piloto (P02, P10, P13, P23)
+
+- P02, P10, P13 y P23 actualizados a PNG transparente en la galería del programa independiente y en Unity/Drive (Textures/Library). Método principal: varita/flood-fill estricto con descontaminación de borde; respaldo auditado: rembg isnet-anime.
+- PortraitSetupAssistant prefiere el PNG transparente cuando existe y cae al JPG original si no existe.
+- Verificado: programa independiente en navegador sin errores de consola; Drive/Unity por md5 (4 PNG + PortraitSetupAssistant.cs). Unity no compilado en Linux: Stiven debe re-correr Create Creator Scene y probar Play.
