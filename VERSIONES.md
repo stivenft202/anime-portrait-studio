@@ -1329,3 +1329,9 @@
   compilado en Unity aquí: Stiven lo prueba en su PC.
 - PENDIENTE subir junto con la edad (misma versión nueva) cuando
   Stiven apruebe la muestra de edad. NO se sube nada todavía.
+
+## 2026-12-02 — Portraits Library (galería frontal)
+
+- Nuevo módulo frontal como biblioteca de retratos listos (sin selectores de capas): galería 4x4 con desplazamiento vertical, filtros por género, tono de piel, ropa (Casual/Winter/Summer/Formal/Pajama) y color de cabello por tono más cercano; sección Favorite Characters; al tocar un retrato: Export PNG con elección de carpeta y marcar/desmarcar favorito. Todo en inglés.
+- 24 retratos adultos clasificados (12 mujeres, 12 hombres) en assets/Library (P01-P24).
+- Unity: PortraitLibraryData.cs y PortraitLibraryGallery.cs nuevos; PortraitSetupAssistant genera el asset de la biblioteca y añade la galería a la escena del creador. Texturas en Textures/Library.
