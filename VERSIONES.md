@@ -9,6 +9,10 @@
   Paula Píxel en tres rondas hasta quedar limpias.
 - Capas corregidas subidas a Unity/Drive verificadas por md5.
 - Video de los dos combos revisado por Dani antes de entregar.
+- Corrección posterior (2026-12-02): el primer calco de H3 recortó el
+  pelo del lado lejano de la anciana; se recalcó restaurándolo completo
+  sin que volvieran los trazos sobre la ropa, aprobado por Valentina
+  Zoom y resubido a Unity/Drive por md5.
 
 ## 2026-12-02 — Rama perfil-correcciones: borde blanco del pelo y pedacitos sobrantes
 - Rama nueva `perfil-correcciones` desde main para las correcciones de perfil.
