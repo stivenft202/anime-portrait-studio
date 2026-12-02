@@ -1,5 +1,14 @@
 # VERSIONES
 
+## 2026-12-02 — Rama perfil-correcciones: borde blanco del pelo y pedacitos sobrantes
+- Rama nueva `perfil-correcciones` desde main para las correcciones de perfil.
+- Borde blanco delgadito del pelo: descontaminado el borde claro en
+  Hair5_Front, Hair7_Front_Elderly, Hair12_Front_Elderly y
+  Hair12_Back_Elderly según la silueta de las referencias.
+- Pedacitos diminutos sobrantes abajo en la anciana H12: retirados 3
+  fragmentos sueltos del borde inferior de Hair12_Front_Elderly.
+- Capas corregidas subidas a Unity/Drive verificadas por md5.
+
 ## 2026-12-02 — Módulo frontal cancelado: el programa queda solo de perfil
 - Orden de Stiven: cancelar definitivamente el módulo frontal, sin eliminar
   las ramas de GitHub. Se eliminó el módulo frontal del programa
