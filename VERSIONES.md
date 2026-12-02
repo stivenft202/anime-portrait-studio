@@ -26,6 +26,10 @@
   horneados en Hair6_Front_Elderly; recalco con Inkscape conservando
   coleta y mechones laterales, verificado en compuesto y zoom,
   resubido a Unity/Drive por md5.
+- H7 anciana (2026-12-02): bordes grises de la chaqueta horneados en
+  Hair7_Front_Elderly; recalco con Inkscape conservando la trenza
+  completa, verificado en compuesto y zoom, resubido a Unity/Drive
+  por md5.
 
 ## 2026-12-02 — Rama perfil-correcciones: borde blanco del pelo y pedacitos sobrantes
 - Rama nueva `perfil-correcciones` desde main para las correcciones de perfil.
