@@ -48,6 +48,7 @@
   <div class="sexo">
     <button id="btnTodos" class="activo">All Characters</button>
     <button id="btnFavs">Favorite Characters</button>
+    <button id="btnTransparent">Transparent Background</button>
   </div>
   <div class="filtros">
     <label>Gender
@@ -350,29 +351,29 @@ precargar();
 // ---------- Portraits Library ----------
 const LIB = [
  {id:"P01",file:"P01.jpg",gender:"Male",skin:"Fair",hairColor:"Brown",hairRgb:[122,82,52],clothing:"Casual"},
- {id:"P02",file:"P02.png",gender:"Male",skin:"Fair",hairColor:"Silver",hairRgb:[190,194,200],clothing:"Winter"},
+ {id:"P02",file:"P02.png",transparent:true,gender:"Male",skin:"Fair",hairColor:"Silver",hairRgb:[190,194,200],clothing:"Winter"},
  {id:"P03",file:"P03.jpg",gender:"Male",skin:"Fair",hairColor:"Red",hairRgb:[178,44,40],clothing:"Casual"},
  {id:"P04",file:"P04.jpg",gender:"Male",skin:"Tan",hairColor:"Black",hairRgb:[30,28,30],clothing:"Winter"},
  {id:"P05",file:"P05.jpg",gender:"Male",skin:"Fair",hairColor:"Blonde",hairRgb:[196,176,132],clothing:"Casual"},
  {id:"P06",file:"P06.jpg",gender:"Male",skin:"Tan",hairColor:"Black",hairRgb:[26,26,30],clothing:"Casual"},
  {id:"P07",file:"P07.jpg",gender:"Male",skin:"Fair",hairColor:"Black",hairRgb:[24,22,28],clothing:"Winter"},
- {id:"P08",file:"P08.jpg",gender:"Male",skin:"Fair",hairColor:"Blonde",hairRgb:[232,224,196],clothing:"Winter"},
+ {id:"P08",file:"P08.png",transparent:true,gender:"Male",skin:"Fair",hairColor:"Blonde",hairRgb:[232,224,196],clothing:"Winter"},
  {id:"P09",file:"P09.jpg",gender:"Male",skin:"Brown",hairColor:"Golden",hairRgb:[205,158,78],clothing:"Casual"},
- {id:"P10",file:"P10.png",gender:"Male",skin:"Dark",hairColor:"Black",hairRgb:[22,20,20],clothing:"Casual"},
+ {id:"P10",file:"P10.png",transparent:true,gender:"Male",skin:"Dark",hairColor:"Black",hairRgb:[22,20,20],clothing:"Casual"},
  {id:"P11",file:"P11.jpg",gender:"Male",skin:"Brown",hairColor:"Brown",hairRgb:[92,58,36],clothing:"Winter"},
  {id:"P12",file:"P12.jpg",gender:"Male",skin:"Tan",hairColor:"Blue",hairRgb:[40,58,96],clothing:"Casual"},
- {id:"P13",file:"P13.png",gender:"Female",skin:"Fair",hairColor:"Silver",hairRgb:[196,200,206],clothing:"Winter"},
+ {id:"P13",file:"P13.png",transparent:true,gender:"Female",skin:"Fair",hairColor:"Silver",hairRgb:[196,200,206],clothing:"Winter"},
  {id:"P14",file:"P14.jpg",gender:"Female",skin:"Fair",hairColor:"Purple",hairRgb:[74,48,110],clothing:"Casual"},
  {id:"P15",file:"P15.jpg",gender:"Female",skin:"Fair",hairColor:"Red",hairRgb:[205,96,52],clothing:"Casual"},
- {id:"P16",file:"P16.jpg",gender:"Female",skin:"Fair",hairColor:"Blonde",hairRgb:[236,230,210],clothing:"Winter"},
+ {id:"P16",file:"P16.png",transparent:true,gender:"Female",skin:"Fair",hairColor:"Blonde",hairRgb:[236,230,210],clothing:"Winter"},
  {id:"P17",file:"P17.jpg",gender:"Female",skin:"Fair",hairColor:"Black",hairRgb:[22,20,24],clothing:"Winter"},
  {id:"P18",file:"P18.jpg",gender:"Female",skin:"Tan",hairColor:"Brown",hairRgb:[128,74,44],clothing:"Winter"},
  {id:"P19",file:"P19.jpg",gender:"Female",skin:"Brown",hairColor:"Golden",hairRgb:[212,168,88],clothing:"Casual"},
  {id:"P20",file:"P20.jpg",gender:"Female",skin:"Brown",hairColor:"Blue",hairRgb:[44,62,104],clothing:"Casual"},
- {id:"P21",file:"P21.jpg",gender:"Female",skin:"Dark",hairColor:"Brown",hairRgb:[64,38,24],clothing:"Casual"},
- {id:"P22",file:"P22.jpg",gender:"Female",skin:"Fair",hairColor:"Blonde",hairRgb:[198,182,148],clothing:"Casual"},
- {id:"P23",file:"P23.png",gender:"Female",skin:"Tan",hairColor:"Black",hairRgb:[24,22,26],clothing:"Winter"},
- {id:"P24",file:"P24.jpg",gender:"Female",skin:"Fair",hairColor:"Pink",hairRgb:[240,150,170],clothing:"Casual"}
+ {id:"P21",file:"P21.png",transparent:true,gender:"Female",skin:"Dark",hairColor:"Brown",hairRgb:[64,38,24],clothing:"Casual"},
+ {id:"P22",file:"P22.png",transparent:true,gender:"Female",skin:"Fair",hairColor:"Blonde",hairRgb:[198,182,148],clothing:"Casual"},
+ {id:"P23",file:"P23.png",transparent:true,gender:"Female",skin:"Tan",hairColor:"Black",hairRgb:[24,22,26],clothing:"Winter"},
+ {id:"P24",file:"P24.png",transparent:true,gender:"Female",skin:"Fair",hairColor:"Pink",hairRgb:[240,150,170],clothing:"Casual"}
 ];
 let libSeccion = "all", libSel = null, peloActivo = false;
 let FAVS = new Set(JSON.parse(localStorage.getItem("portraitsLibraryFavorites") || "[]"));
@@ -390,6 +391,7 @@ function libFiltrados(){
   const tono = peloActivo ? tonoCercano(hexRgb(document.getElementById("fPelo").value)) : null;
   return LIB.filter(p =>
     (libSeccion!=="favs" || FAVS.has(p.id)) &&
+    (libSeccion!=="transparent" || p.transparent) &&
     (!g || p.gender===g) && (!s || p.skin===s) && (!c || p.clothing===c) &&
     (!tono || p.hairColor===tono));
 }
@@ -412,7 +414,7 @@ function pintarDetalle(){
   const d=document.getElementById("detalle"); d.style.display="flex";
   document.getElementById("detalleImg").src = "assets/Library/" + libSel.file;
   document.getElementById("detalleInfo").innerHTML =
-    `<b>${libSel.id}</b><br>${libSel.gender} · ${libSel.skin} skin<br>${libSel.hairColor} hair · ${libSel.clothing}<br>Adult`;
+    `<b>${libSel.id}</b><br>${libSel.gender} · ${libSel.skin} skin<br>${libSel.hairColor} hair · ${libSel.clothing}<br>Adult${libSel.transparent?"<br>Transparent background":""}`;
   document.getElementById("btnFavLib").textContent = FAVS.has(libSel.id) ? "Unmark Favorite" : "Mark as Favorite";
 }
 async function exportarLib(){
@@ -448,10 +450,16 @@ document.getElementById("tabBiblioteca").onclick=()=>{
   document.getElementById("tabBiblioteca").className="activo"; document.getElementById("tabPerfil").className="";
   pintarGaleria();
 };
-document.getElementById("btnTodos").onclick=()=>{ libSeccion="all";
-  document.getElementById("btnTodos").className="activo"; document.getElementById("btnFavs").className=""; pintarGaleria(); };
-document.getElementById("btnFavs").onclick=()=>{ libSeccion="favs";
-  document.getElementById("btnFavs").className="activo"; document.getElementById("btnTodos").className=""; pintarGaleria(); };
+function setSeccionLib(seccion){
+  libSeccion=seccion;
+  document.getElementById("btnTodos").className = seccion==="all" ? "activo" : "";
+  document.getElementById("btnFavs").className = seccion==="favs" ? "activo" : "";
+  document.getElementById("btnTransparent").className = seccion==="transparent" ? "activo" : "";
+  pintarGaleria();
+}
+document.getElementById("btnTodos").onclick=()=>setSeccionLib("all");
+document.getElementById("btnFavs").onclick=()=>setSeccionLib("favs");
+document.getElementById("btnTransparent").onclick=()=>setSeccionLib("transparent");
 for (const id of ["fGenero","fPiel","fRopa"]) document.getElementById(id).onchange=pintarGaleria;
 document.getElementById("btnPeloOn").onclick=()=>{ peloActivo=true; pintarGaleria(); };
 document.getElementById("btnPeloOff").onclick=()=>{ peloActivo=false; pintarGaleria(); };

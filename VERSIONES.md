@@ -1341,3 +1341,10 @@
 - P02, P10, P13 y P23 actualizados a PNG transparente en la galería del programa independiente y en Unity/Drive (Textures/Library). Método principal: varita/flood-fill estricto con descontaminación de borde; respaldo auditado: rembg isnet-anime.
 - PortraitSetupAssistant prefiere el PNG transparente cuando existe y cae al JPG original si no existe.
 - Verificado: programa independiente en navegador sin errores de consola; Drive/Unity por md5 (4 PNG + PortraitSetupAssistant.cs). Unity no compilado en Linux: Stiven debe re-correr Create Creator Scene y probar Play.
+
+## 2026-12-02 — Portraits Library: segunda tanda transparente + filtro Transparent Background
+
+- Integrada la segunda tanda transparente: P08, P16, P21, P22 y P24. Ahora son 9 retratos con fondo transparente: P02, P08, P10, P13, P16, P21, P22, P23 y P24.
+- Nueva sección/filtro **Transparent Background** en el programa independiente y en Unity, junto a All Characters y Favorite Characters.
+- Unity: PortraitLibraryEntry gana `transparentBackground`; PortraitSetupAssistant lo marca cuando existe el PNG transparente; PortraitLibraryGallery filtra por esa marca.
+- Verificado: programa independiente en navegador muestra 9 en Transparent Background sin errores; Drive/Unity por md5 8/8 (5 PNG nuevos + Data/Gallery/SetupAssistant). Unity no compilado en Linux: Stiven debe sincronizar Drive, re-correr Create Creator Scene y probar Play.
