@@ -22,6 +22,10 @@
   la capa trasera; se recortó el borde inferior del calco de
   Hair3_Back_Elderly y se verificó en la capa sola y en el compuesto
   antes de resubir a Unity/Drive por md5.
+- H6 anciana (2026-12-02): trazos grises de pliegues de la blusa
+  horneados en Hair6_Front_Elderly; recalco con Inkscape conservando
+  coleta y mechones laterales, verificado en compuesto y zoom,
+  resubido a Unity/Drive por md5.
 
 ## 2026-12-02 — Rama perfil-correcciones: borde blanco del pelo y pedacitos sobrantes
 - Rama nueva `perfil-correcciones` desde main para las correcciones de perfil.
