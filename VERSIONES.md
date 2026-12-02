@@ -13,6 +13,9 @@
   pelo del lado lejano de la anciana; se recalcó restaurándolo completo
   sin que volvieran los trazos sobre la ropa, aprobado por Valentina
   Zoom y resubido a Unity/Drive por md5.
+- Ajuste final (2026-12-02): borrado solo el trocito gris bajo la
+  barbilla en H3 anciana, con confirmación previa de Stiven; resubido
+  a Unity/Drive por md5.
 
 ## 2026-12-02 — Rama perfil-correcciones: borde blanco del pelo y pedacitos sobrantes
 - Rama nueva `perfil-correcciones` desde main para las correcciones de perfil.
