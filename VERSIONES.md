@@ -1,5 +1,15 @@
 # VERSIONES
 
+## 2026-12-02 — Rama perfil-correcciones: trazos grises sobrantes en ancianas H3 y H10
+- Trazos grises sobrantes sobre cuello, hombros y ropa en los combos
+  F H3 O2 AG2 y F H10 O2 AG2: capas Hair3_Front_Elderly,
+  Hair3_Back_Elderly y Hair10_Front_Elderly recaladas con Inkscape
+  (SVG con la capa incrustada y calco Bézier de la silueta del pelo,
+  PNG exportado por Inkscape), auditadas por Valentina Zoom y
+  Paula Píxel en tres rondas hasta quedar limpias.
+- Capas corregidas subidas a Unity/Drive verificadas por md5.
+- Video de los dos combos revisado por Dani antes de entregar.
+
 ## 2026-12-02 — Rama perfil-correcciones: borde blanco del pelo y pedacitos sobrantes
 - Rama nueva `perfil-correcciones` desde main para las correcciones de perfil.
 - Borde blanco delgadito del pelo: descontaminado el borde claro en
