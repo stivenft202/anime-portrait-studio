@@ -1,5 +1,14 @@
 # VERSIONES
 
+## 2026-12-02 — Módulo frontal cancelado: el programa queda solo de perfil
+- Orden de Stiven: cancelar definitivamente el módulo frontal, sin eliminar
+  las ramas de GitHub. Se eliminó el módulo frontal del programa
+  independiente (pestaña FRONTAL, carga y dibujo FrontalSimple y la carpeta
+  `version-linux/assets/FrontalSimple/`) y de Unity (pestañas PROFILE/FRONTAL,
+  datos y texturas frontales). Queda solo el módulo de perfil.
+- Verificado en navegador real: el programa abre en perfil, sin texto
+  FRONTAL y sin errores de consola.
+
 ## 2026-11-22 — Stage20: barrido completo y arreglo de los errores reportados por Stiven
 - Orden de Stiven 17:21: barrido completo de los 4.860 combos y arreglar uno por uno
   los errores de sus 11 capturas de Unity (lunares en boca, ojos de otro color, barba
@@ -1246,3 +1255,33 @@
   GitHub = Drive/Unity = cuadritos. NOTA: la
   Tanda 22 sigue PENDIENTE de subir (Stiven no ha respondido al widget);
   este cambio NO incluye sus 13 capas.
+
+## 2026-11-23 — Candados por rasgo + Reset to Default (EN CURSO, no subido)
+- Orden de Stiven 21:22: agregar selectores individuales (candado) a
+  los rasgos para que Randomize no toque los fijos, solo los demás; y
+  21:23 otro botón general "restaurar a predeterminado" para dejar todo
+  sin selectores. 21:24: elegir yo el mejor texto, redacción y estética.
+- WEB (`version-linux/index.html`, verificado en navegador con
+  `herramientas/probar_candados.js`): cada fila tiene un botón candado
+  (🔒 fijado / 🔓 libre) a la derecha; el rasgo fijado se ve en dorado y
+  su candado con fondo dorado. Randomize salta los fijos (verificado:
+  HAIR y OUTFIT fijos no cambiaron en 3 Randomize, los demás sí).
+  Botón "Reset to Default" bajo Randomize: vuelve a la mujer por
+  defecto (F H1 O1 E1 N1 M1, colores 1) y quita TODOS los candados
+  (verificado: código F H1... y 0 candados activos). Los candados NO
+  forman parte de la receta (no se guardan en el JSON). De paso se
+  arregló un bug: el handler genérico de botones reasignaba el onclick
+  de los cuadritos de color y al hacerles clic se rompía (FILAS.find
+  daba undefined); ahora solo los botones < > llevan ese handler y el
+  clic en un cuadrito SÍ cambia el color (verificado: Chestnut).
+- UNITY (`PortraitCreator.cs`): botón PIN por fila (la fuente legacy de
+  Unity no tiene el emoji 🔒, así que dice PIN y se pone dorado al
+  fijar; el valor también se pone dorado). `Randomize()` salta los
+  fijos; `ToggleLock(categoría)`; `ResetToDefault()` (vuelve a Female
+  por defecto y quita todos los candados). Acciones ahora 6 (se agregó
+  Reset to Default, botones un poco más bajos: 0.034, pitch 0.039;
+  último botón termina en 0.065, sin solape con el combo). Llaves/
+  paréntesis/corchetes balanceados (90/90, 351/351, 74/74). NO
+  compilado en Unity aquí: Stiven lo prueba en su PC.
+- PENDIENTE subir junto con la edad (misma versión nueva) cuando
+  Stiven apruebe la muestra de edad. NO se sube nada todavía.
