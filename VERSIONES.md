@@ -1354,3 +1354,10 @@
 - P21: la pasada de bolsillos había borrado blancos/brillos de los ojos; v8 protege la zona de ojos y restaura ambos ojos completos.
 - P24: quedaban dos bolsillos blancos grandes entre el cabello y la cara/cuello; v8 los elimina ampliando el criterio de bolsillos encerrados sin tocar ojos.
 - P21.png y P24.png actualizados en programa independiente y Drive/Unity, verificados por md5.
+
+### 2026-12-02 — Portraits Library: transparencia completa (24/24)
+
+- Aplicado el método v8 (varita + bolsillos con protección de ojos + descontaminación) a los 15 retratos restantes: P01, P03, P04, P05, P06, P07, P09, P11, P12, P14, P15, P17, P18, P19 y P20.
+- Auditoría: cada retrato revisado sobre fondo oscuro y en video de revisión (`video_revision_transparencia.mp4`); sin puntitos ni zonas blancas (el único blanco restante es la camiseta interior blanca de P14, que es ropa).
+- Ahora los 24 retratos tienen fondo transparente; la sección Transparent Background muestra 24.
+- Drive/Unity: 15 PNG nuevos verificados por md5 15/15. Unity no compilado en Linux: Stiven debe sincronizar Drive, re-correr Create Creator Scene y probar Play.
