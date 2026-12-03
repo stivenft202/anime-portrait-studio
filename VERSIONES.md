@@ -1348,3 +1348,9 @@
 - Nueva sección/filtro **Transparent Background** en el programa independiente y en Unity, junto a All Characters y Favorite Characters.
 - Unity: PortraitLibraryEntry gana `transparentBackground`; PortraitSetupAssistant lo marca cuando existe el PNG transparente; PortraitLibraryGallery filtra por esa marca.
 - Verificado: programa independiente en navegador muestra 9 en Transparent Background sin errores; Drive/Unity por md5 8/8 (5 PNG nuevos + Data/Gallery/SetupAssistant). Unity no compilado en Linux: Stiven debe sincronizar Drive, re-correr Create Creator Scene y probar Play.
+
+### Corrección 2026-12-02 — P21 y P24 transparencia v8
+
+- P21: la pasada de bolsillos había borrado blancos/brillos de los ojos; v8 protege la zona de ojos y restaura ambos ojos completos.
+- P24: quedaban dos bolsillos blancos grandes entre el cabello y la cara/cuello; v8 los elimina ampliando el criterio de bolsillos encerrados sin tocar ojos.
+- P21.png y P24.png actualizados en programa independiente y Drive/Unity, verificados por md5.
