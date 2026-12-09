@@ -1,5 +1,19 @@
 # VERSIONES
 
+## 2026-12-09 — Rama asset-store-perfil-sin-library: solo creador de perfil
+- Rama nueva `asset-store-perfil-sin-library` desde `perfil-correcciones`
+  para preparar el asset de Unity Asset Store: se quitó todo Portraits
+  Library (galería de retratos listos, filtros y favoritos) del programa
+  independiente: carpeta `version-linux/assets/Library/` (48 archivos,
+  P01-P24 en JPG+PNG, 24 MB), la pestaña PORTRAITS LIBRARY y todo su
+  código en `version-linux/index.html`.
+- Queda solo el creador de retratos de perfil por capas: selectores de
+  sexo, pelo, ropa, ojos, nariz, boca y vello facial, paletas/tintes,
+  candados, Randomize, recetas y exportación PNG.
+- Las ramas anteriores no se tocaron. Unity/Drive no se tocaron en esta
+  rama; la versión Unity sin Library se prepara aparte y debe probarse
+  en Unity en el PC de Stiven (no compila en Linux).
+
 ## 2026-12-02 — Rama perfil-correcciones: trazos grises sobrantes en ancianas H3 y H10
 - Trazos grises sobrantes sobre cuello, hombros y ropa en los combos
   F H3 O2 AG2 y F H10 O2 AG2: capas Hair3_Front_Elderly,

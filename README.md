@@ -8,6 +8,11 @@ This repository holds the **Linux program** (the creator + the render
 engine). The Unity package lives in Google Drive and is only updated on
 request.
 
+> **Branch `asset-store-perfil-sin-library` (2026-12-09):** profile-only
+> creator for the Unity Asset Store submission. The Portraits Library
+> gallery (ready-made portraits, filters, favorites) was removed; only
+> the layered profile portrait creator remains.
+
 ## Run it
 
 ```bash
