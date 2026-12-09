@@ -28,7 +28,7 @@ namespace PortraitKit
         const string MaleDataPath = DataFolder + "/Male.asset";
         const string PalettePath = DataFolder + "/DefaultPalette.asset";
         const string PrefabPath = Root + "/Prefabs/Portrait.prefab";
-        const string ScenePath = Root + "/Scenes/DemoScene.unity";
+        const string ScenePath = Root + "/Demo/DemoScene.unity";
         const string CreatorScenePath = Root + "/Scenes/CreatorScene.unity";
 
         // The layer canvases are 1200x1600 px. Imported at the default
@@ -82,6 +82,7 @@ namespace PortraitKit
             EnsureFolder(Root + "/Data");
             EnsureFolder(Root + "/Prefabs");
             EnsureFolder(Root + "/Scenes");
+            EnsureFolder(Root + "/Demo");
 
             // --- Character data ---
             PortraitData female = CreateOrUpdateCharacter(FemaleDataPath, "female", "Female",
@@ -126,6 +127,11 @@ namespace PortraitKit
             }
             CreateDemoScene(female, male, palette);
 
+            // Also (re)build the creator scene and leave it open, so the
+            // shipped package opens ready to press Play with no menu step.
+            // The Tools menus stay available to regenerate everything.
+            BuildCreatorScene(female, male, palette);
+
             AssetDatabase.SaveAssets();
             AssetDatabase.Refresh();
 
@@ -164,12 +170,13 @@ namespace PortraitKit
                 "- " + MaleDataPath + "\n" +
                 "- " + PalettePath + "\n" +
                 "- " + PrefabPath + "\n" +
-                "- " + ScenePath + "\n\n" +
-                "Open the demo scene and press Play: both characters build " +
-                "themselves with a random look. Press Space for new ones.\n\n" +
-                "For the creator, run \"Tools > Portrait Kit > Create Creator " +
-                "Scene\": its panel is ready, " +
-                "press Play in it.", "OK");
+                "- " + ScenePath + "\n" +
+                "- " + CreatorScenePath + "\n\n" +
+                "The creator scene is open: just press Play, no menu step " +
+                "needed. The demo scene (" + ScenePath + ") shows both " +
+                "characters with a random look; press Space for new ones.\n\n" +
+                "The Tools > Portrait Kit menus stay available if you ever " +
+                "want to regenerate the data or the scenes.", "OK");
         }
 
         [MenuItem("Tools/Portrait Kit/Create Creator Scene")]
@@ -192,6 +199,25 @@ namespace PortraitKit
             if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo())
                 return;
 
+            BuildCreatorScene(female, male, palette);
+
+            EditorUtility.DisplayDialog("Portrait Kit",
+                "Creator scene ready.\n\n" +
+                "Open " + CreatorScenePath + " and press Play: Female and " +
+                "Male sit at the top of the panel. " +
+                "" +
+                "Step through hair, outfit, eyes, nose, mouth and colors " +
+                "with the < and > buttons, and use the action buttons to " +
+                "randomize, export PNGs and save the recipe of your character.", "OK");
+        }
+
+        // Builds (or rebuilds) Scenes/CreatorScene.unity wired to the given
+        // data and palette, and leaves it open ready to press Play. Used by
+        // both menus so a shipped scene never carries stale objects.
+        static void BuildCreatorScene(PortraitData female, PortraitData male, PortraitPalette palette)
+        {
+            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(PrefabPath);
+            EnsureFolder(Root + "/Scenes");
 
             Scene scene = EditorSceneManager.NewScene(NewSceneSetup.DefaultGameObjects, NewSceneMode.Single);
 
@@ -220,15 +246,6 @@ namespace PortraitKit
 
             EditorSceneManager.SaveScene(scene, CreatorScenePath);
             EditorSceneManager.OpenScene(CreatorScenePath);
-
-            EditorUtility.DisplayDialog("Portrait Kit",
-                "Creator scene ready.\n\n" +
-                "Open " + CreatorScenePath + " and press Play: Female and " +
-                "Male sit at the top of the panel. " +
-                "" +
-                "Step through hair, outfit, eyes, nose, mouth and colors " +
-                "with the < and > buttons, and use the action buttons to " +
-                "randomize, export PNGs and save the recipe of your character.", "OK");
         }
 
         [MenuItem("Tools/Portrait Kit/Create Character Data")]
