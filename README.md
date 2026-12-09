@@ -8,10 +8,14 @@ This repository holds the **Linux program** (the creator + the render
 engine). The Unity package lives in Google Drive and is only updated on
 request.
 
-> **Branch `asset-store-perfil-sin-library` (2026-12-09):** profile-only
-> creator for the Unity Asset Store submission. The Portraits Library
-> gallery (ready-made portraits, filters, favorites) was removed; only
-> the layered profile portrait creator remains.
+> **Branch `asset-store-perfil-sin-library` (2026-12-09, corrected):**
+> this branch prepares the Unity Asset Store package
+> **Anime Half Portrait Studio** ($29.99) as a profile-only layered
+> creator, **without** the Portraits Library — see `unity/`.
+> The Linux program is **untouched** on this branch: `version-linux/`
+> keeps its full Portraits Library (`assets/Library/`, P01–P24) and
+> gallery, identical to the `perfil-correcciones` base. Removing the
+> Library applies only to the Unity package.
 
 ## Run it
 
@@ -33,9 +37,10 @@ Requirements: Python 3, Pillow, numpy, scipy
 - `herramientas/` — production tools: layer extraction, the piece gate
   (`probar_todo.py`/`producir_pieza.py`), audits and the stage19/stage20 fixes.
 - `docs/` — production standard and product specification.
-- `unity/EyesColor/` — the 60 baked eye-color variants, re-baked in stage20
-  with the amber-disc fix (see `VERSIONES.md`). For the Unity package in
-  Google Drive, applied only on request.
+- `unity/` — Unity package scripts **without** Portraits Library
+  (9 `.cs`, profile creator only) plus `LEEME.md` and
+  `README_UNITY_SIN_LIBRARY.md`. See `unity/LEEME.md` for what to
+  delete from the Unity project and how to regenerate the scene.
 - `VERSIONES.md` — changelog (Spanish).
 
 ## Catalog (stage20)

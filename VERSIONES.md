@@ -1,18 +1,27 @@
 # VERSIONES
 
-## 2026-12-09 — Rama asset-store-perfil-sin-library: solo creador de perfil
-- Rama nueva `asset-store-perfil-sin-library` desde `perfil-correcciones`
-  para preparar el asset de Unity Asset Store: se quitó todo Portraits
-  Library (galería de retratos listos, filtros y favoritos) del programa
-  independiente: carpeta `version-linux/assets/Library/` (48 archivos,
-  P01-P24 en JPG+PNG, 24 MB), la pestaña PORTRAITS LIBRARY y todo su
-  código en `version-linux/index.html`.
-- Queda solo el creador de retratos de perfil por capas: selectores de
-  sexo, pelo, ropa, ojos, nariz, boca y vello facial, paletas/tintes,
-  candados, Randomize, recetas y exportación PNG.
-- Las ramas anteriores no se tocaron. Unity/Drive no se tocaron en esta
-  rama; la versión Unity sin Library se prepara aparte y debe probarse
-  en Unity en el PC de Stiven (no compila en Linux).
+## 2026-12-09 — Corrección rama asset-store-perfil-sin-library: sin Library solo en Unity, Linux intacto
+- Corrección de Stiven (2026-12-09 10:33): quitar Portraits Library
+  SOLO del paquete Unity; el programa Linux NO se toca y conserva su
+  biblioteca. Los commits anteriores de esta rama (8e33dcb5 y
+  46ac6d3f) habían recortado el Linux por error; este commit lo
+  revierte.
+- `version-linux/` queda EXACTAMENTE como en la base
+  `perfil-correcciones` (60a17f5c): completo, con
+  `assets/Library/` (48 archivos, P01-P24 en JPG+PNG) e
+  `index.html` original con galería. Verificado por SHA
+  (git hash-object) contra el árbol base vía API: 121 archivos de
+  `version-linux/`, todos idénticos.
+- Nueva carpeta `unity/` en la raíz: paquete Unity «Anime Half
+  Portrait Studio» ($29.99) solo creador de perfil, sin Portraits
+  Library: 9 scripts `.cs` (cero referencias a Library por grep),
+  `LEEME.md` (qué borrar del proyecto Unity: `Textures/Library/`
+  P01-P96, `Data/PortraitLibrary.asset`,
+  `PortraitLibraryGallery.cs`, `PortraitLibraryData.cs`; re-correr
+  Tools > Portrait Kit > Create Creator Scene y probar Play) y
+  `README_UNITY_SIN_LIBRARY.md` (nota técnica).
+- No se subió nada a Drive ni a Unity. Unity no compila en Linux:
+  Stiven debe probar el paquete en Unity en su PC.
 
 ## 2026-12-02 — Rama perfil-correcciones: trazos grises sobrantes en ancianas H3 y H10
 - Trazos grises sobrantes sobre cuello, hombros y ropa en los combos
